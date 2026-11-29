@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">MinAjuda</string>
+
+    <string name="hint_main">Após tocar no botão acima, uma menssagem de texto será anviada para um contato de sua confiança</string>
+
+    <string name="contatc">Contato</string>
+
+    <string name="content_description_config">Icone de engrenagem que representa as representações do aplicativo</string>
+
+    <!--Config tela-->
+    <string name="hint_congig">Cadestre uma pessoa que seá avisada rapidamente em caso de emergência. Ele receerá sua menssagem e
+    localização por SMS quando o botão de pânico for acionado</string>
+    <string name="configura_es">Configurações</string>
+
+    <string name="hint_contact_name">Nome do contato</string>
+    <string name="hint_contact_phone">Celular do contato</string>
+    <string name="hint_msg">Menssagem</string>
+    <string name="button_save">Salvar</string>
+</resources>

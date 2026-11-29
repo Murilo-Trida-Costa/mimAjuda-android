@@ -15,6 +15,24 @@
 
 ---
 
+## ⚡ Início rápido — rodando localmente
+
+> ✅ Testado nesta máquina: Windows 11, Android Studio (JBR 21), Gradle Wrapper 8.13 e SDK 35.
+
+Abra a pasta do projeto no **Android Studio**, sincronize o Gradle e clique em **Run 'app'** (Shift + F10).
+
+Se preferir o terminal, **use o JDK do Android Studio** — o `java` instalado no sistema é versão 8 e não é aceito pelo AGP 8.12:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+.\gradlew assembleDebug          # gera o APK de debug
+.\gradlew installDebug           # instala no emulador/aparelho conectado
+```
+
+O APK fica em `app/build/outputs/apk/debug/app-debug.apk`. O passo a passo completo está em [🚀 Rodando localmente](#-rodando-localmente).
+
+---
+
 ## 📖 Sobre o projeto
 
 O **MinAjuda** é um aplicativo Android de emergência simples e direto: o usuário cadastra um contato de confiança e, ao tocar no botão **Socorro**, o app obtém a localização atual do aparelho e monta um SMS com um link direto para o Google Maps.
@@ -98,21 +116,15 @@ minajuda/
 ### Pré-requisitos
 
 - **Android Studio** (versão recente, compatível com AGP 8.12) — recomendado;
-- **JDK 17** (usado pelo Gradle; o código Kotlin compila com alvo JVM 11);
+- **JDK 17 ou superior** para o Gradle (o código Kotlin compila com alvo JVM 11). O Android Studio já traz o seu (JBR); no terminal, aponte `JAVA_HOME` para ele, como mostrado no início rápido no topo deste arquivo;
 - **Android SDK Platform 35** instalada (SDK Manager → *SDK Platforms* → Android 15);
 - **Google Play Services** no emulador/dispositivo (necessário para a localização);
 - Conexão com a internet para baixar as dependências do Google Maven e Maven Central;
 - O **Gradle Wrapper já vem no repositório** — não é preciso instalar o Gradle manualmente.
 
-### 1. Obtenha o código
+### 1. Abra o projeto
 
-Clone o repositório (ou baixe o ZIP) e abra a pasta `minajuda` no Android Studio:
-
-```bash
-git clone <url-do-seu-repositorio> minajuda
-```
-
-No Android Studio: **File → Open…** e selecione a pasta raiz do projeto.
+No Android Studio: **File → Open…** e selecione a pasta raiz `minajuda` (ela já contém o Gradle Wrapper, então não é preciso instalar o Gradle). Se você baixou o projeto de um repositório, clone-o antes e abra a pasta clonada.
 
 ### 2. Configure o SDK
 
@@ -135,13 +147,15 @@ Clique em **Sync Now** quando o Android Studio solicitar. Depois, escolha um dis
 Pela linha de comando, na raiz do projeto:
 
 ```powershell
-# Windows (PowerShell)
+# Windows (PowerShell) — obrigatório apontar para um JDK 17+ (o Java do sistema é 8)
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew assembleDebug          # gera o APK de debug
 .\gradlew installDebug           # instala em um dispositivo conectado
 ```
 
 ```bash
-# macOS / Linux
+# macOS / Linux — ajuste JAVA_HOME para o JDK do Android Studio ou outro JDK 17+
+export JAVA_HOME=/Applications/Android\ Studio.app/Contents/jbr/Contents/Home
 ./gradlew assembleDebug
 ./gradlew installDebug
 ```
@@ -185,7 +199,7 @@ adb install app/build/outputs/apk/debug/app-debug.apk
 ./gradlew connectedAndroidTest
 ```
 
-Os arquivos de teste estão em `app/src/test` e `app/src/androidTest` (modelos padrão do projeto Android).
+Os arquivos de teste estão em `app/src/test` e `app/src/androidTest` (modelos padrão do projeto Android). Em um terminal novo, configure o `JAVA_HOME` novamente antes dos comandos, conforme o [passo 3](#3-sincronize-e-rode).
 
 ---
 
@@ -201,6 +215,19 @@ Os arquivos de teste estão em `app/src/test` e `app/src/androidTest` (modelos p
 ---
 
 ## ❓ Solução de problemas
+
+<details>
+<summary><b>"Unsupported class file version" / erro de Java ao rodar o Gradle</b></summary>
+
+O `java` do sistema é versão 8. Antes de usar `gradlew`, configure `JAVA_HOME` com o JDK do Android Studio:
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
+```
+
+Dentro do Android Studio não é necessário: a IDE usa o JBR automaticamente.
+
+</details>
 
 <details>
 <summary><b>SDK do Android não encontrado</b></summary>
